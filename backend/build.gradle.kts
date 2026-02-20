@@ -2,6 +2,7 @@ plugins {
 	java
 	id("org.springframework.boot") version "4.0.2"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("com.diffplug.spotless") version "6.21.0"
 }
 
 group = "com.hollowsoft"
@@ -58,4 +59,15 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+spotless {
+	java {
+		googleJavaFormat("1.17.0")
+	}
+	format("misc") {
+		target("**/*.gradle.kts")
+		trimTrailingWhitespace()
+		endWithNewline()
+	}
 }

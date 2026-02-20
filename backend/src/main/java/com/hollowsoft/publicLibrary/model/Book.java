@@ -17,4 +17,7 @@ public class Book {
     private String title;
     private String author;
     private int year;
+    private boolean checkedOut = false;
+    // user id who checked out the book (null when available)
+    private String checkedOutBy;
 }
